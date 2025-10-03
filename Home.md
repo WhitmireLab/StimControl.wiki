@@ -16,6 +16,6 @@ Traps for young MATLAB-ers
 Recommended Next Steps
 
 ### Existing Hardware
-* QST Serial Devices
+* [QST Serial Devices](QST-Serial-Devices)
 * National Instruments DAQs
 * Cameras
