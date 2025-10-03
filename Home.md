@@ -1,21 +1,23 @@
 # Welcome to the StimControl wiki!
+This wiki is very much a work in progress. Please be patient, this has been a much bigger project than I initially envisioned.
 
 ## Users
-Protocols
+[Protocols](Protocols)
 
-Config files
+[Hardware Config](Hardware-Config)
 
-How To Use
+[How To Use](Tutorial)
 
 ## Developers
-### Program Structure
-Adding New Hardware
+[Program Structure](Program-Structure)
 
-Traps for young MATLAB-ers
+[Adding new Hardware](Adding-New-Hardware)
 
-Recommended Next Steps
+[General Development Notes](General-Dev-Notes)
+
+[Recommended Next Steps](Next-Steps)
 
 ### Existing Hardware
 * [QST Serial Devices](QST-Serial-Devices)
-* National Instruments DAQs
-* Cameras
+* [National Instruments DAQs](DAQs)
+* [Cameras](Cameras)
