@@ -127,7 +127,7 @@ You can set multiple hardware devices to be connected to the same stimulus using
 
 ```StimulusName1 & StimulusName2(type): param1 param2 param3 ```
 
-Parameters are defined using their name and then a number directly after - NO SPACES. When defaults are given, defining the parameter is optional. 
+When defaults are given, defining the parameter is optional. By default, stimuli begin at the beginning of tPost. Any stimulus can also be given the parameter ```AcquisitionTrue```, which will make the stimulus start at the beginning of ```tPre```, rather than the beginning of ```tPost```.
   
 ### Supported types and parameters: 
 #### Serial (includes thermodes)
