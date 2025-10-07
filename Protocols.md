@@ -130,7 +130,7 @@ You can set multiple hardware devices to be connected to the same stimulus using
 Parameters are defined using their name and then a number directly after - NO SPACES. When defaults are given, defining the parameter is optional. 
   
 ### Supported types and parameters: 
-#### Thermode  
+#### Serial (includes thermodes)
 |Command|Explanation|
 |-|-|
 |Nxxx| 	set neutral temperature in 1/10 °C (xxx = 200-400) |
@@ -140,13 +140,16 @@ Parameters are defined using their name and then a number directly after - NO SP
 |Dxxxx|   	set stimulation duration in ms (s=0: all areas or s=1-5, xxxx=0001-9999) |
 |Txxx|     	set trigger number (xxx = 001-255) |
 |Ix|       	enable/disable Integral term (x=0: disable, x=1: enable) |
+|Trigger:StimName| Connected trigger. Defaults to the DigitalTrigger in the stimulus block, if singular and defined, else a trigger at t=0|
+|XXX|          any other valid serial command for the target hardware|
+Commands are loaded prior to t=0 triggers.
   
-#### Serial
+#### DigitalPulse
 |Command|Explanation|
 |-|-|
-|[any valid serial command] | commands are sent out before each t=0 trigger in the stimulus block. for precise timing, this should be initialised alongside a DAQ or other hardware trigger which starts the execution of the comments.|
-  
-#### pwm 
+|DurXXX| 	Digital onset duration (ms) |
+
+#### DigitalPWM
 |Command|Explanation|
 |-|-|
 |DCXXX| 	Duty cycle (%) |
@@ -155,46 +158,51 @@ Parameters are defined using their name and then a number directly after - NO SP
 |upRampDurXXX| 	Duration of any up ramp (ms). Takes place within Dur. Default 0 |
 |downRampDurXXX| 	Duration of any down ramp (ms) Takes place within Dur. Default 0 |
   
-#### sine 
+#### DigitalTrig
+|Command|Explanation|
+|-|-|
+|PWXXX| 	Pulse width (ms) |
+|FreqXXX| 	Pulse frequency (Hz). 0 = single trigger |
+|DurXXX| 	Trigger duration (ms) (exclusive with n - do not define both!) |
+|nXXX| 	        Number of triggers (exclusive with Dur - do not define both!). If n=2 and freq=0, sends a trigger at the start and end of tPost|
+
+#### AnalogSine 
 |Command|Explanation|
 |-|-|
 |AmpXXX| 	Peak amplitude (V) |
 |FreqXXX| 	Sinewave frequency (Hz) |
 |DurXXX| 	Duration (ms) |
 |upRampDurXXX| 	Duration of any up ramping for amplitude (ms). Takes place within Dur. Default 0 |
-|downRampDurXXX| 	Duration of any down ramping for amplitude (ms). Takes place within Dur. Default 0 |
+|downRampDurXXX|Duration of any down ramping for amplitude (ms). Takes place within Dur. Default 0 |
   
-#### analog 
+#### AnalogPulse
 |Command|Explanation|
 |-|-|
 |AmpXXX| 	Amplitude (V) |
 |DurXXX| 	Pulse duration (ms) |
 |upRampDurXXX| 	Duration of any up ramping for amplitude (ms). Takes place within Dur. Default 0 |
 |downRampDurXXX| 	Duration of any down ramping for amplitude (ms). Takes place within Dur. Default 0 |
-  
+
+#### AnalogNoise
+|Command|Explanation|
+|-|-|
+|MaxXXX| 	Maximum noise amplitude (V) |
+|MinXXX| 	Minimum noise amplitude (V) |
+|DurXXX| 	Pulse duration (ms) |
+|DistXXX|       Distribution of amplitudes. Default 
+|Base:StimName|     Base analog signal|
+
 #### Arbitrary 
 |Command|Explanation|
 |-|-|
-|full_path_to_txt_file.csv |file should have two lines: the first should be the sample rate for the values, and the second should be a comma-separated list of all desired output values. |
-  
-#### dig 
+|full_path_to_txt_file_1000Hz.csv |File should contain a comma-separated sequence of desired values, and the end of the filename should be '_XHz' where X is the sample rate of the values.|
+
+#### SquareWave
 |Command|Explanation|
 |-|-|
-|DurXXX| 	Digital onset duration (ms) |
-  
-#### repeatTrig 
-|Command|Explanation|
-|-|-|
-|PWXXX| 	Pulse width (ms) |
-|FreqXXX| 	Pulse frequency (Hz) |
-|DurXXX| 	Trigger duration (ms) (exclusive with n - do not define both!) |
-|nXXX| 	Number of triggers (exclusive with Dur - do not define both!) |
-
-#### singleTrig
-[no commands, will execute a single trigger at t=0 for its stimulus block]
-
-#### startStopTrig
-[no commands, will execute a single trigger at t=0 for its stimulus block, and another at the end of the stimulus duration for its stimulus block.]
+|FreqXXX| 	Signal frequency (Hz) |
+|MaxXXX| 	Maximum amplitude (V). Default 10|
+|MinXXX| 	Minimum amplitude (V). Default 0|
 
 #### Connected
 |Command|Explanation|
