@@ -6,9 +6,9 @@ NB default behaviour for tPre / tPost - Maybe by default throw an error if tPost
 ```
 
 A protocol file has 3 sections, separated by a ```~``` operator on a new line: 
-* General protocol parameters
-* Trial information
-* Stimulus definitions
+* [General protocol parameters](##General)
+* [Trial information](##Trial_Information)
+* [Stimulus definitions](##Stimulus_Info)
 
 You can add comments to a protocol file using the ```%``` operator. Comments in the trial information section will be displayed during the experiment.
   
