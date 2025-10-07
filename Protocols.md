@@ -189,8 +189,8 @@ Commands are loaded prior to t=0 triggers.
 |MaxXXX| 	Maximum noise amplitude (V) |
 |MinXXX| 	Minimum noise amplitude (V) |
 |DurXXX| 	Pulse duration (ms) |
-|DistXXX|       Distribution of amplitudes. Default 
-|Base:StimName|     Base analog signal|
+|Dist:XXX|      Distribution of amplitudes. Default Norm. Supported: Norm, Uniform|
+|Base:StimName| Base analog signal. Defaults to a constant signal of 0v|
 
 #### Arbitrary 
 |Command|Explanation|
