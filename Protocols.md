@@ -142,6 +142,7 @@ Parameters are defined using their name and then a number directly after - NO SP
 |Ix|       	enable/disable Integral term (x=0: disable, x=1: enable) |
 |Trigger:StimName| Connected trigger. Defaults to the DigitalTrigger in the stimulus block, if singular and defined, else a trigger at t=0|
 |XXX|          any other valid serial command for the target hardware|
+
 Commands are loaded prior to t=0 triggers.
   
 #### DigitalPulse
@@ -156,7 +157,7 @@ Commands are loaded prior to t=0 triggers.
 |FreqXXX| 	Pulse frequency (Hz) |
 |DurXXX| 	PWM duration (ms) |
 |upRampDurXXX| 	Duration of any up ramp (ms). Takes place within Dur. Default 0 |
-|downRampDurXXX| 	Duration of any down ramp (ms) Takes place within Dur. Default 0 |
+|downRampDurXXX| Duration of any down ramp (ms) Takes place within Dur. Default 0 |
   
 #### DigitalTrig
 |Command|Explanation|
@@ -203,6 +204,7 @@ Commands are loaded prior to t=0 triggers.
 |FreqXXX| 	Signal frequency (Hz) |
 |MaxXXX| 	Maximum amplitude (V). Default 10|
 |MinXXX| 	Minimum amplitude (V). Default 0|
+|StartValX| Start value. 1=max amplitude, 0=minimum amplitude. Default 1|
 
 #### Connected
 |Command|Explanation|
