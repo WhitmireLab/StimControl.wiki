@@ -122,7 +122,7 @@ StimC|_|*____
 
 ## Stimulus Info 
 
-| [Overview](#Stimulus_Info) | [Serial](#serial-includes-thermodes) | [PWM](#PWM) |
+| [Overview](#Stimulus_Info) | [Inline Definitions](#Inline_Definitions) | [Serial](#serial-includes-thermodes) | [PWM](#PWM) |
 | [Digital Triggers](#Trigger) | [Sine Waves](#Sine) | [Pulses](#Pulse) | [Noise](#Noise) |
 | [Arbitrary I/O](#Arbitrary) | [Square Waves](#SquareWave) | [Connected Signals](#Connected) | [Buffer Signals](#Buffer) |
 
@@ -138,6 +138,15 @@ You can set multiple hardware devices to be connected to the same stimulus using
 
 When defaults are given, defining the parameter is optional. By default, stimuli begin at the beginning of tPost. Any stimulus can also be given the parameter ```AcquisitionTrue```, which will make the stimulus start at the beginning of ```tPre```, rather than the beginning of ```tPost```.
   
+### Inline Definitions
+
+Stimuli can also be defined inline using ***curly braces***, as below:
+```{StimulusName(type):param1 param2 param3}```
+
+or, using the & operator:
+```{StimulusName1 & StimulusName2(type):param1 param2 param3}```
+
+
 ### Supported types and parameters: 
 #### Serial (includes thermodes)
 |Command|Explanation|
