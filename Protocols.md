@@ -24,6 +24,9 @@ The general section takes up the first non-comment line. It accepts the followin
 |tPostX| (optional) change the default time to record after the first stimulus for each protocol|
 
 ## Trial Information
+
+| [Intro](#Trial_Information) | [Stimulus Blocks](#Stimulus_Blocks) | [Sequential Execution](#the--operator) | [Oddballs](#Oddballs) |
+
 Each line in this block is a trial, which comprises a series of stimuli. Stimulus names have three parts: 
 * the **name**, which maps directly to the [protocol map](Hardware-Config#Protocol-Map); 
 * the optional **sub-identifier**, which can be used to isolate behaviour for devices of the same type; and 
@@ -118,6 +121,12 @@ StimC|_|*____
 
 
 ## Stimulus Info 
+
+| [Overview](#Stimulus_Info) | [Serial](#serial-includes-thermodes) | [Digital Pulse](#DigitalPulse) | [Digital PWM](#DigitalPWM) |
+| [Digital Triggers](#DigitalTrig) | [Sine Waves](#AnalogSine) | [Analog Pulses](#AnalogPulse) | [Analog Noise](#AnalogNoise) |
+| [Arbitrary I/O](#Arbitrary) | [Square Waves](#SquareWave) | [Connected Signals](#Connected) | [Buffer Signals](#Buffer) |
+
+
 Specific stimuli are defined here. Depending on the stimulus type, as defined by the prefix of the stimulus, different parameters will be available for use. Definitions shown below. Note that capitalisation consistency is vital for stimulus subtypes (e.g. ```CameraA```, not ```Cameraa``` or ```cameraa```) 
 
 Define a stimulus function using the following syntax: 
