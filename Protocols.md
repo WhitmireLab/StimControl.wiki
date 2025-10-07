@@ -140,11 +140,11 @@ When defaults are given, defining the parameter is optional. By default, stimuli
   
 ### Inline Definitions
 
-Stimuli can also be defined inline using ***curly braces***, as below:
-```{StimulusName(type):param1 param2 param3}```
+Stimuli can also be defined inline using **the @ operator**, as below:
+```@[StimulusName(type):param1 param2 param3]```
 
 or, using the & operator:
-```{StimulusName1 & StimulusName2(type):param1 param2 param3}```
+```@[StimulusName1 & StimulusName2(type):param1 param2 param3]```
 
 
 ### Supported types and parameters: 
