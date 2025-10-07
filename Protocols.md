@@ -122,8 +122,8 @@ StimC|_|*____
 
 ## Stimulus Info 
 
-| [Overview](#Stimulus_Info) | [Serial](#serial-includes-thermodes) | [Digital Pulse](#DigitalPulse) | [Digital PWM](#DigitalPWM) |
-| [Digital Triggers](#DigitalTrig) | [Sine Waves](#AnalogSine) | [Analog Pulses](#AnalogPulse) | [Analog Noise](#AnalogNoise) |
+| [Overview](#Stimulus_Info) | [Serial](#serial-includes-thermodes) | [PWM](#PWM) |
+| [Digital Triggers](#Trigger) | [Sine Waves](#Sine) | [Pulses](#Pulse) | [Noise](#Noise) |
 | [Arbitrary I/O](#Arbitrary) | [Square Waves](#SquareWave) | [Connected Signals](#Connected) | [Buffer Signals](#Buffer) |
 
 
@@ -153,13 +153,8 @@ When defaults are given, defining the parameter is optional. By default, stimuli
 |XXX|          any other valid serial command for the target hardware|
 
 Commands are loaded prior to t=0 triggers.
-  
-#### DigitalPulse
-|Command|Explanation|
-|-|-|
-|DurXXX| 	Digital onset duration (ms) |
 
-#### DigitalPWM
+#### PWM
 |Command|Explanation|
 |-|-|
 |DCXXX| 	Duty cycle (%) |
@@ -168,7 +163,10 @@ Commands are loaded prior to t=0 triggers.
 |upRampDurXXX| 	Duration of any up ramp (ms). Takes place within Dur. Default 0 |
 |downRampDurXXX| Duration of any down ramp (ms) Takes place within Dur. Default 0 |
   
-#### DigitalTrig
+#### Trigger
+
+A digital trigger with the following parameters:
+
 |Command|Explanation|
 |-|-|
 |PWXXX| 	Pulse width (ms) |
@@ -176,7 +174,10 @@ Commands are loaded prior to t=0 triggers.
 |DurXXX| 	Trigger duration (ms) (exclusive with n - do not define both!) |
 |nXXX| 	        Number of triggers (exclusive with Dur - do not define both!). If n=2 and freq=0, sends a trigger at the start and end of tPost|
 
-#### AnalogSine 
+#### Sine
+
+An analog sine wave with the following parameters:
+ 
 |Command|Explanation|
 |-|-|
 |AmpXXX| 	Peak amplitude (V) |
@@ -185,29 +186,41 @@ Commands are loaded prior to t=0 triggers.
 |upRampDurXXX| 	Duration of any up ramping for amplitude (ms). Takes place within Dur. Default 0 |
 |downRampDurXXX|Duration of any down ramping for amplitude (ms). Takes place within Dur. Default 0 |
   
-#### AnalogPulse
+#### Pulse
+
+A digital or analog pulse
+
 |Command|Explanation|
 |-|-|
-|AmpXXX| 	Amplitude (V) |
 |DurXXX| 	Pulse duration (ms) |
-|upRampDurXXX| 	Duration of any up ramping for amplitude (ms). Takes place within Dur. Default 0 |
-|downRampDurXXX| 	Duration of any down ramping for amplitude (ms). Takes place within Dur. Default 0 |
+|AmpXXX| 	(analog only) Amplitude (V) |
+|upRampDurXXX| 	(analog only) Duration of any up ramping for amplitude (ms). Takes place within Dur. Default 0 |
+|downRampDurXXX|(analog only) Duration of any down ramping for amplitude (ms). Takes place within Dur. Default 0 |
 
-#### AnalogNoise
+#### Noise
+
+Analog noise
+
 |Command|Explanation|
 |-|-|
 |MaxXXX| 	Maximum noise amplitude (V) |
 |MinXXX| 	Minimum noise amplitude (V) |
 |DurXXX| 	Pulse duration (ms) |
 |Dist:XXX|      Distribution of amplitudes. Default Norm. Supported: Norm, Uniform|
-|Base:StimName| Base analog signal. Defaults to a constant signal of 0v|
+|Base:StimName| Base analog signal. Defaults to a constant signal of 0v. When defined, the signal output is the base signal plus the defined noise|
 
 #### Arbitrary 
+
+An arbitrary digital or analog signal. File contents should match the signal type - digital signals should contain only 1 or 0, and analog signals should be in V.
+
 |Command|Explanation|
 |-|-|
 |full_path_to_txt_file_1000Hz.csv |File should contain a comma-separated sequence of desired values, and the end of the filename should be '_XHz' where X is the sample rate of the values.|
 
 #### SquareWave
+
+An analog square wave
+
 |Command|Explanation|
 |-|-|
 |FreqXXX| 	Signal frequency (Hz) |
@@ -222,6 +235,9 @@ Commands are loaded prior to t=0 triggers.
 |Del| When to send the trigger |
 
 #### Buffer
+
+A constant digital or analog signal.
+
 |Command|Explanation|
 |-|-|
 |LenX| time (ms) to output val on the desired channel(s)|
