@@ -1,5 +1,5 @@
-### The StimControl h struct
-% GUI objects
+### The StimControl h struct - GUI Objects
+```
 baseGrid
 tabs
 Setup
@@ -37,20 +37,25 @@ ComponentConfig
         Handle
         Properties
     ValsToUpdate
+```
 
 ### The StimControl d struct
+```
 Available 
 Active 
 IDComponentMap          map from ComponentIDs to component handles
 ProtocolIDMap           map from protocol IDs to components
+```
 
 ### The StimControl path struct
+```
 setup.base
 session.base
 paramBase           hardware params
 protocolBase        experiment protocol files
 sessionBase         for StimControl session saving
 componentMaps       mapping components to protocols
+```
 
 ## Adding New Hardware
 New hardware components should implement the HardwareComponent abstract class (which outlines required functions and properties), and have their defaults written in a struct of named Component Properties. 
@@ -72,3 +77,7 @@ Device component properties are statically defined per device type. A DeviceComp
 |note           |""                 |string or char array   |Comments.|
 
 All DeviceComponentProperties should include a ComponentProperty named ID.
+
+
+#### Hints for Non-Matlab Devs
+When working with a ComponentProperty that takes a vector as its value (e.g. camera ROI - see CameraComponent and CameraComponentProperties for examples of this), you should format it as a string, then just use str2num and num2str to convert when necessary to interface with the hardware itself. The StimControl software uses some of Matlab's built-in table/struct/transposition tools that don't play well with non-scalar numeric values.
