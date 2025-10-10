@@ -63,9 +63,6 @@ To fully integrate a new HardwareComponent into StimControl, you will need to im
 - in StimControl.m under 'findAvailableHardware', find all hardware of the component type and add it to obj.d.Available as a struct compatible with the 'Struct' argument of the HardwareComponent class
 - in callbackEditComponentConfig, under 'extract component', extract the component from the struct.
 
-### ComponentIDs
-ComponentIDs should all be strings that are also valid variable names - be very very careful about any sort of punctuation. This is due to a limitation in the way Matlab handles dictionaries - dictionaries can't accept anything passed by reference, and handle structs can't work with component IDs that aren't also valid variable names.
-
 ### Component Properties
 Device component properties are statically defined per device type. A DeviceComponentProperties obj has a single attribute - Data - which is a struct of named ComponentProperties. Each ComponentProperty has the following settable values 
 |Field          |Default            |DataType               |Description|
