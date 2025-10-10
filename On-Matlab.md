@@ -1,10 +1,4 @@
 # Tips for Young Matlab-ers
-Consider this section like that one counter:
-![Dear programmer: When I wrote this code, only god and I knew how it worked. Now, only god knows it! Therefore, if you are trying to optimize this routine and it fails (most surely), please increase this counter as a warning for the next person: total_hours_wasted_here = 254](https://preview.redd.it/hwqj7yx9vm211.jpg?width=640&crop=smart&auto=webp&s=d8dbb52e8272c553603a8ca66f48ca85a8a40de9)
-
-## Handles and Passing by Reference
-As far as I can tell, Matlab doesn't support passing by reference except within 'handle' subclasses. The problem with these is if you try to pass handles into some data structures, Matlab will do a sneaky edit and pass by value anyway. Don't trust dictionaries or containers.Map. Use a handle struct (initialised using handlestruct = [] and referenced like a struct). 
-
 ## Categoricals
 I used categoricals because they're the easiest way I could find to dynamically code dropdowns for component config. They're a bit of a nightmare to work with, and the [documentation](https://au.mathworks.com/help/matlab/ref/categorical.html) / forum activity for them is less robust than I'd like, so here are some bits I figured out:
 
