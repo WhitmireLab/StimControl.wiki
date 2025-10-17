@@ -1,6 +1,10 @@
 # On This Page
+* [Known Issues](#Known-Issues)
 * [On Versioning](#On-Versioning)
 * [Communication Protocol](#Communication-Protocol)
+
+# Known Issues
+* Stimulator requires a restart to be recognised by the program after a disconnect and a reconnect. I have no idea how to fix this yet, but I know it's happening.
 
 # On Versioning
 There's a bit of versioning nonsense in the code for future-proofing. The library we were previously using, ```serial```, is slated to be deprecated, to be replaced with ```serialport```. Serialport is only half-implemented in the version of MATLAB I'm coding in (2023b), so a lot of the ```serialport``` functions are untested or only partially tested. 
