@@ -1,4 +1,13 @@
 # Tips for Young Matlab-ers
+## Foreach Loops
+Matlab allows foreach loops with the syntax
+```
+for instance = array
+    % some logic related to instance x of array
+end
+```
+But ONLY for 1xn arrays, not for nx1 arrays! You will need to transpose the array using the ```'``` operator at the end of the array if you want to foreach through an nx1 array.  
+
 ## Categoricals
 I used categoricals because they're the easiest way I could find to dynamically code dropdowns for component config. They're a bit of a nightmare to work with, and the [documentation](https://au.mathworks.com/help/matlab/ref/categorical.html) / forum activity for them is less robust than I'd like, so here are some bits I figured out:
 
