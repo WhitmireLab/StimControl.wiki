@@ -11,7 +11,11 @@ For posterity, here are the resources I've been using:
 * [guide for transitioning from serial to serialport](https://au.mathworks.com/help/instrument/transition-your-code-to-serialport-interface.html)
 
 # Communication Protocol
-Credit to [pytscii](https://github.com/mpcoll/pytcsii/blob/main/pytcsii/pytcsii.py) for this list - I went looking and couldn't find it anywhere else. If you're looking to communicate with this hardware in python, that library seems like a good pick.
+Credit to [pytscii](https://github.com/mpcoll/pytcsii/blob/main/pytcsii/pytcsii.py) for this list. If you're looking to communicate with this hardware in python, that library seems like a good pick.
+
+*LAB MEMBERS*: You can access the actual manual for the TCSII on the lab's UQ RDM drive under CWGROUP-Q6080/LabTracking/Manuals/QST. 
+
+*NON-MEMBERS*: Sorry the actual manual isn't uploaded. I'm fairly sure it's available [here](https://www.qst-lab.eu/tcs-technical-description) under downloads, but it's password-protected so I'm not sure if they'll get cross at me for uploading it here.
 
 TCSII serial commands:
 |Command|Description|
