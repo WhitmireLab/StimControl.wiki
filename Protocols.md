@@ -250,6 +250,10 @@ A constant digital or analog signal.
 |ValX| (optional) value to hold on the desired channel(s) (default 0. ValPrev will hold whatever the previous output was)|
 
 # Legacy Protocol Files
+## A Note On Continued Compatibility
+
+I've done sort of the bare minimum for legacy compatibility: hardcoding a wrapper function that takes the old ```(p, g)``` data structure and outputs it in the format of the new data structure. If you're running into issues with, for example, legacy protocol files outputting to the wrong channels, you may want to go in and edit ```ConvertToStimControlParameters``` in ```common/readQSTParameters``` so ```targetDevices``` in each new struct is accurate to what you want per the component-protocol map (see [Config Files](Config-Files) for more on this). 
+
 ## Comments
 
  Add comments to your protocol using the percent (%) symbol. Comment lines can appear anywhere in a protocol file. If you append a comments to the end of a parameter line, it will be assigned to the respective stimulus (and show up in the QSTcontrol GUI). Blank lines will be ignored.
