@@ -127,14 +127,10 @@ StimC|_|*____
 | [Arbitrary I/O](#Arbitrary) | [Square Waves](#SquareWave) | [Connected Signals](#Connected) | [Buffer Signals](#Buffer) |
 
 
-Specific stimuli are defined here. Depending on the stimulus type, as defined by the prefix of the stimulus, different parameters will be available for use. Definitions shown below. Note that capitalisation consistency is vital for stimulus subtypes (e.g. ```CameraA```, not ```Cameraa``` or ```cameraa```) 
+Specific stimuli are defined here. Depending on the stimulus type, as defined by the prefix of the stimulus, different parameters will be available for use. Definitions shown below. 
 
 Define a stimulus function using the following syntax: 
-```StimulusName(type): param1 param2 param3 ```
-
-You can set multiple hardware devices to be connected to the same stimulus using the **& operator**:
-
-```StimulusName1 & StimulusName2(type): param1 param2 param3 ```
+```StimulusName[TargetDevice1, TargetDevice2, ...](type): param1 param2 param3 ```
 
 When defaults are given, defining the parameter is optional. By default, stimuli begin at the beginning of tPost. Any stimulus can also be given the parameter ```AcquisitionTrue```, which will make the stimulus start at the beginning of ```tPre```, rather than the beginning of ```tPost```.
   
