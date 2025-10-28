@@ -1,4 +1,4 @@
-**Example protocol files can be found in [config/experiment_protocols](https://github.com/WhitmireLab/StimControl/tree/main/config/experiment_protocols). **
+Example protocol files can be found in [config/experiment_protocols](https://github.com/WhitmireLab/StimControl/tree/main/config/experiment_protocols). 
 
 # Protocol Files
 ```
