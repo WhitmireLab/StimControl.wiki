@@ -1,7 +1,11 @@
+# In This Section
+
+# Overview
+Example protocol files can be found in [config/experiment_protocols](https://github.com/WhitmireLab/StimControl/tree/main/config/experiment_protocols). 
+
 # Protocol Files
 ```
 Dev notes: 
-I think I'm just going to code a legacy adaptor rather than trying to integrate it into this system. Detect whether a protocol file is using the old or new syntax, then use that. OR just make a thing that converts old files to the new format.
 NB default behaviour for tPre / tPost - Maybe by default throw an error if tPost is shorter than stim length and have some override behaviour?
 ```
 
@@ -248,4 +252,41 @@ A constant digital or analog signal.
 |LenX| time (ms) to output val on the desired channel(s)|
 |ValX| (optional) value to hold on the desired channel(s) (default 0. ValPrev will hold whatever the previous output was)|
 
-#Legacy Protocol Files
+# Legacy Protocol Files
+## Comments
+
+ Add comments to your protocol using the percent (%) symbol. Comment lines can appear anywhere in a protocol file. If you append a comments to the end of a parameter line, it will be assigned to the respective stimulus (and show up in the QSTcontrol GUI). Blank lines will be ignored.
+
+## General Parameters
+
+ The first line in a protocol file can be used to set general parameters:
+
+* nProtRepXXX     number of iterations across the whole protocol (default: 1)
+* randomizeX      randomize sequenze (0 = off, 1 = randomize, 2 = pseudo; default: off)
+* dPauseXXX       duration of the pause between stimuli (in seconds; default: 5 seconds)
+
+## Stimulus Definitions: Thermodes and Vibration Motor
+
+ The thermode is adressed according to QST syntax:
+
+* Nxxx    set neutral temperature in 1/10 °C (xxx = 200-400)
+* Sxxxxx  enable/disable area 1 to 5 (x=0: disable, x=1: enable)
+* Csxxx   set stimulation temperature in 1/10 °C (s=0: all areas or s=1-5, xxx=100-600)
+* Vsxxxx  set stimulation speed in 1/10 °C/s (s=0: all areas or s=1-5, xxxx=0001-9999)
+* Dsxxxx  set stimulation Duration in ms (s=0: all areas or s=1-5, xxxx=0001-9999)
+* Txxx    set Trigger number (xxx = 001-255)
+* Ix      enable/disable Integral term (x=0: disable, x=1: enable)
+
+ Additional parameters control the vibration motors (omit to disable):
+
+* VibDurX set vibration Duration in ms
+* VibAmpX set vibration intensity in 1/10V (X=15-33)
+
+ Append 'A' or 'B' to any of these parameters do address a specific
+ thermode (otherwise, the parameter is valid for both thermodes).
+
+## Stimulus Definitions: Timing and Repetitions
+
+* tPreX   recording duration before stimulus onset (s)
+* tPostX  recording duration after stimulus onset (s)
+* nRepX   number of stimulus repetitions
