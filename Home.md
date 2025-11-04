@@ -8,6 +8,8 @@ This wiki is very much a work in progress. Please be patient, this has been a mu
 
 [How To Use](Tutorial)
 
+[Troubleshooting](Troubleshooting)
+
 ## Developers
 [Program Structure](Program-Structure)
 
