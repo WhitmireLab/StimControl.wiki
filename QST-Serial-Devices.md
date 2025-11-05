@@ -76,3 +76,6 @@ You can use [Coolterm](https://freeware.the-meiers.org/) to troubleshoot the ser
 * no parity
 * stop bits: 1
 * no flow control
+
+You can also use the windows command terminal to find relevant parameters for the serial connection: 
+```>> mode``` will list all relevant properties. Halfway through working on this my computer was force updated, and the drivers became out of date for the windows version. The workaround while I look for updated drivers is to hardcode the new baud rate, which for some reason is 115384.
