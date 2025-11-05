@@ -69,3 +69,10 @@ TCSII serial commands:
 |'Ol'   | starts a stimulation which can be stopped by the response button |
 |'Og'   | display current temperatures and buttons state (merges 'E' and 'K' command).|
 
+# Troubleshooting
+You can use [Coolterm](https://freeware.the-meiers.org/) to troubleshoot the serial connection itself without needing to go through MATLAB. The relevant parameters are:
+* baud Rate: 115200
+* data bits: 8
+* no parity
+* stop bits: 1
+* no flow control
