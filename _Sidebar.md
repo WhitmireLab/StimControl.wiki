@@ -1,4 +1,5 @@
 # Getting Started
+* [Home](Home)
 * [Using This Wiki](Using-This-Wiki)
 * [StimControl Features](StimControl-Features)
 * [Working With Config Files](Config-Files)
