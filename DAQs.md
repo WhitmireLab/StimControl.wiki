@@ -1,6 +1,3 @@
-# On This Page
-
-
 # For Users
 You can see example DAQ channel parameters (the only thing you should need to touch) in [config/component_params](https://github.com/WhitmireLab/StimControl/tree/main/config/component_params) and an overview of how channel names map to protocol files in [Config Files](Config-Files). 
 
