@@ -2,6 +2,7 @@
 * [Known Issues](#Known-Issues)
 * [On Versioning](#On-Versioning)
 * [Communication Protocol](#Communication-Protocol)
+* [Troubleshooting](#Troubleshooting)
 
 # Known Issues
 * Stimulator requires a restart to be recognised by the program after a disconnect and a reconnect. I have no idea how to fix this yet, but I know it's happening.
