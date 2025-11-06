@@ -2,7 +2,7 @@
 * [Home](Home)
 * [Using This Wiki](Using-This-Wiki)
 * [StimControl Features](StimControl-Features)
-* [Working With Config Files](Config-Files)
+* [Config Files](Config-Files)
 
 # Hardware Components
 * [Data Acquisition Cards](DAQs)
