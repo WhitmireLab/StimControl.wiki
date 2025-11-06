@@ -72,7 +72,7 @@ TCSII serial commands:
 
 # Troubleshooting
 ## I expected StimControl to detect a serial device but it didn't
-Try closing StimControl, restarting the serial device, then turning Stimcontrol back on. This is a known issue when trying to open serial devices using the old ```serial``` library (MATLAB version < 2023b). If this doesn't work, check your device is connected and that your computer is 
+Try closing StimControl, restarting the serial device, then turning Stimcontrol back on. This is a known issue when trying to open serial devices using the old ```serial``` library (MATLAB version < 2023b). If this doesn't work, check your device is connected and that your computer is detecting the device.
 
 ## StimControl is throwing an error when it tries to connect to a serial device
 Your drivers may be out of date. 
