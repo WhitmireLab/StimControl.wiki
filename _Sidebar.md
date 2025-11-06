@@ -7,7 +7,7 @@
 # Hardware Components
 * [Data Acquisition Cards](DAQs)
 * [Cameras](Cameras)
-* [Serial Devices (QST)](Serial-Devices-QST)
+* [Serial Devices (QST)](Serial-Devices-(QST))
 
 # Developer Resources
 * [MATLAB Idiosyncracies](MATLAB-Idiosyncracies)
