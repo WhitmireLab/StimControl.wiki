@@ -2,7 +2,7 @@
 * [Known Issues](#Known-Issues)
 * [On Versioning](#On-Versioning)
 * [Communication Protocol](#Communication-Protocol)
-* [Troubleshooting](#Troubleshooting)
+* [Troubleshooting & FAQs](#Troubleshooting)
 
 # Known Issues
 * Stimulator requires a restart to be recognised by the program after a disconnect and a reconnect. I have no idea how to fix this yet, but I know it's happening.
@@ -71,7 +71,15 @@ TCSII serial commands:
 |'Og'   | display current temperatures and buttons state (merges 'E' and 'K' command).|
 
 # Troubleshooting
-You can use [Coolterm](https://freeware.the-meiers.org/) to troubleshoot the serial connection itself without needing to go through MATLAB. The relevant parameters are:
+## I expected StimControl to detect a serial device but it didn't
+Try closing StimControl, restarting the serial device, then turning Stimcontrol back on. This is a known issue when trying to open serial devices using the old ```serial``` library (MATLAB version < 2023b). If this doesn't work, check your device is connected and that your computer is 
+
+## StimControl is throwing an error when it tries to connect to a serial device
+Your drivers may be out of date. 
+I worked around this by querying the device in the command window using ```mode```, then changing the device's baud rate to the sppropriate number. I wouldn't recommend doing this, but it did work when I tried it.
+
+## How can I check the point of failure?
+You can use [Coolterm](https://freeware.the-meiers.org/) to troubleshoot the serial connection itself without needing to go through MATLAB. The relevant parameters for QST devices are:
 * baud Rate: 115200
 * data bits: 8
 * no parity
