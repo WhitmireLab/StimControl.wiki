@@ -1,3 +1,6 @@
+# On This Page
+
+
 # For Users
 You can see example DAQ channel parameters (the only thing you should need to touch) in [config/component_params](https://github.com/WhitmireLab/StimControl/tree/main/config/component_params) and an overview of how channel names map to protocol files in [Config Files](Config-Files). 
 
@@ -41,3 +44,7 @@ Calling ```DAQComponent.deviceInfo``` will give you access to additional informa
 
 ## Suggested Improvements
 - Currently, DAQ-enforced PWM is not supported. I know it's possible using counter channels, but it's a lower priority than getting this thing working
+
+# Troubleshooting
+## Matlab is throwing an error that a command isn't valid
+Try restarting your computer. I've only run into this issue once and couldn't recreate it, but that worked for me.
