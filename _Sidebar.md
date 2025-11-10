@@ -3,6 +3,7 @@
 * [Using This Wiki](Using-This-Wiki)
 * [StimControl Features](StimControl-Features)
 * [Config Files](Config-Files)
+* [Defining Experiment Protocols](Protocols)
 
 # Hardware Components
 * [Data Acquisition Cards](DAQs)
