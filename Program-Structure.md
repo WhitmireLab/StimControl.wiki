@@ -33,8 +33,8 @@ In the ```Session``` tab, state logic is handled jointly by a timer, ```t```, th
 ## States
 |Status Name|Meaning|Lamp Colour|Start|Stop|Pause|Resume|StartPassive|SingleTrial|
 |-|-|-|-|-|-|-|-|-|
-|Not Initialised|devices not ready|dark grey|n|n|n|n|y|n|
-|No protocol loaded|Meaning|LampColour|Start|Stop|Pause|Resume|StartPassive|SingleTrial|
+|Not Initialised|devices not ready|dark grey|n|n|n|n|n|n|
+|No protocol loaded|No protocol loaded|teal|n|n|n|n|y|n|
 |Ready|Trial loaded|green|y|n|n|n|y|y|
 |Running|Actively stimulating / acquiring|orange|n|y|n|n|n|n|
 |Inter-trial|running an experiment, in the inter-trial interval|white|n|y|y|n|n|n|
