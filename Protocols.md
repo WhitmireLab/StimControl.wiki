@@ -28,12 +28,7 @@ The general section takes up the first non-comment line. It accepts the followin
 
 | [Intro](#Trial_Information) | [Stimulus Blocks](#Stimulus_Blocks) | [Sequential Execution](#the--operator) | [Oddballs](#Oddballs) |
 
-Each line in this block is a trial, which comprises a series of stimuli. Stimulus names have three parts: 
-* the **name**, which maps directly to the [protocol map](Hardware-Config#Protocol-Map); 
-* the optional **sub-identifier**, which can be used to isolate behaviour for devices of the same type; and 
-* the **index**, which is used to differentiate between stimuli for the same device over trials. 
-
-```Camera```, ```CameraA```, ```Camera1```, and ```CameraA1``` can all be used, with different outcomes in targeted devices. When no sub-identifier is provided, all active devices of the given type are targeted.
+Each line in this section is a trial, which comprises a series of stimulus blocks. These should be treated like function calls, where the functions are defined in the next section. 
 
 By default, all stimuli happen simultaneously, with the same start time. You can change this behaviour using **stimulus blocks**, the syntax for which is outlined below.
 
