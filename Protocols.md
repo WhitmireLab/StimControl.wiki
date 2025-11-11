@@ -234,7 +234,7 @@ An analog square wave
 |MinXXX| 	Minimum amplitude (V). Default 0|
 |StartValX| Start value. 1=max amplitude, 0=minimum amplitude. Default 1|
 
-#### Buffer
+#### Constant
 
 A constant digital or analog signal.
 
