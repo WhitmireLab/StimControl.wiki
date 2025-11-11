@@ -234,12 +234,6 @@ An analog square wave
 |MinXXX| 	Minimum amplitude (V). Default 0|
 |StartValX| Start value. 1=max amplitude, 0=minimum amplitude. Default 1|
 
-#### Connected
-|Command|Explanation|
-|-|-|
-|XXX|name of target for connected triggering|
-|Del| When to send the trigger |
-
 #### Buffer
 
 A constant digital or analog signal.
