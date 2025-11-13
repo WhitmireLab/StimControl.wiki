@@ -1,6 +1,5 @@
 # Getting Started
 * [Home](Home)
-* [Using This Wiki](Using-This-Wiki)
 * [StimControl Features](StimControl-Features)
 * [Config Files](Configuring-StimControl)
 * [Defining Experiment Protocols](Protocols)
