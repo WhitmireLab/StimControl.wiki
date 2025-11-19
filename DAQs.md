@@ -24,6 +24,8 @@ daqs = daqlist;
 info = daqs(strcmpi(daqs.DeviceID, deviceID),:).DeviceInfo;
 ```
 
+Note that the port names on the device's documentation do not always exactly line up with the names listed on the physical hardware. You can go to the card's datasheet (e.g. [NI PCIe-6323](https://www.ni.com/docs/en-US/bundle/pcie-6323-specs/page/specs.html)) to see the mapping.
+
 ## Special Channel Names
 The Whitmire lab scales the data output from their QST and Aurora devices, so channels with ```Aurora``` or ```QST``` as the associated device will have their data scaled. This can be changed in code by editing the ```DAQComponent.PlotData``` function, or can be circumvented by choosing different names for these devices.
 
