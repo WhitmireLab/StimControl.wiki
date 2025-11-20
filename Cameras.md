@@ -1,3 +1,9 @@
+# Common Issues
+If your camera is not saving the number of frames you expected based on the triggers being output, check the following:
+* The correct number of triggers are being generated
+* The camera is acquiring the correct number of triggers (set OutputLine and record it somewhere)
+* The camera's exposure time is not too long for the desired framerate
+
 # Potentially Helpful
 ## IMAQ Documentation
 Try: 
