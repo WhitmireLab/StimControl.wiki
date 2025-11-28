@@ -18,6 +18,8 @@ DAQ Channel Param files take the following fields and possible values.
 * Device: Connected device, should map to device ```ProtocolID``` as explained in [Config Files](Config-Files).
 * Label: Function of the specific channel. Used for saving & differentiating between channels connected to the same device.
 
+**IMPORTANT NOTE: due to the way MATLAB handles fields in some relevant data structures, Device and Lable values should never start with a number and should not contain any non-alphanumeric characters except '_'**
+
 You can find valid channel configurations through the device's documentation, or if you have the device's in-MATLAB ID you can run the following commands in the terminal:
 ```
 daqs = daqlist;
