@@ -1,6 +1,15 @@
 # Welcome to the StimControl wiki!
 
-# StimControl Idiosyncracies
+## Opening StimControl
+The first time you start StimControl, all supported & connected devices should be detected and initialised automatically. 
+
+You will need the following config files to be defined in order to use StimControl in active mode (i.e. self-triggering) or to use any DAQ features:
+* Channel parameters file for each DAQ you want to use
+* Session config file with activeHardware defined
+
+These files must also be manually edited whenever a new device is connected to the PC if you wish to use it within StimControl. [Config files](Configuring-StimControl) outlines the process for this. 
+
+# Program Idiosyncracies
 This project is in active development. It works, but please use kid gloves when handling. Read the following before using the program, or you might run into unexpected behaviour and crashes:
 * if you want to do single runs of the same trial twice, you will need to click away from and then back to the trial using the arrows.
 * if you run into an error during the first protocol loading of a session, you will need to restart StimControl or DAQ channels will not be initialised
