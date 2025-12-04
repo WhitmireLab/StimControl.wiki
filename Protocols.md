@@ -19,10 +19,11 @@ The general section takes up the first non-comment line. It accepts the followin
 |-|-|
 |nProtRunsX| number of times the protocol runs (including the first) - defaults to 1 |
 |RandomiseX| how to randomise trials |
-|dPauseX| time (seconds) between trials in the protocol |
+|dPauseX| time (ms) between trials in the protocol |
 |nTrialRunsX| (optional) change the default number of times each stimulus line is run for each protocol |
 |tPreX| (optional) change the default time to record before starting stimuli for each protocol |
 |tPostX| (optional) change the default time to record after the first stimulus for each protocol|
+|PrePauseX| (optional) whether to preload trials at the start of dPause, and to pause before the start of trial 1 (useful for, e.g. setting a baseline temperature for a serial device)|
 
 ## Trial Information
 
@@ -37,7 +38,9 @@ Settings for recording devices are defined in the [protocol map](Hardware-Config
 Once per trial, you can optionally define the following:
 |Command|Explanation|
 |-|-|
-|nTrialRunsX| (optional) change the number of times this trial is run for each protocol |
+|nTrialRunsX| (optional) number of times this trial is run for each protocol |
+|tPreX| (optional) number of ms to record before stimulus onset |
+|tPostOnsetX| (optional) number of ms to record after stimulus onset |
 
 ### Stimulus Blocks
 A stimulus block is a group of stimuli, and can be used to construct more complex stimulation protocols. In each stimulus block, the following keywords can be defined exactly once:
@@ -81,39 +84,35 @@ StimB |____|_**
 ```
 
 #### Oddballs
-To construct an oddball trial, use the ```oddX``` notation, which takes the following params in square brackets: 
-* Default stimulus 
-* Stimulus to swap in (can be a single stimulus block, or multiple stimuli separated by | or > ) 
+To construct an oddball trial, use the ***^.X operator***, which will swap out the first stimulus for the second stimulus X% of the time. 
+
 ```
-e.g. Odd1[StimA, StimB] nStims4
+e.g. StimA ^.5 StimB nStims4
 StimA|*___|*___
 StimB|_|**__|**
     gives 4 total stims, defaulting to StimA and swapping it out for StimB after every 1 occurrence.
 ```
 
-You can randomise how many stimuli to swap out with odd using Odd1>5, which will swap StimA out after between 1 and 5 occurrences, inclusive.
-
-```
-e.g. Odd1[StimA, StimB] StimC nStims3
-StimA|*___|*
-StimB|_|**__
-StimC|*|*_|*
-    note that t=0 for each stim remains synchronised, even when the oddball leads to stimuli of different lengths.
-```
-
 You can swap in a random selection from a list of stimulus blocks using the **| operator**, or swap them in sequence using the **|> operator**
 ```
-e.g. Odd1[StimA, (StimB|StimC)] nStims4 repDel1000 
+e.g. StimA ^.5 (StimB|StimC) nStims4 repDel1000 
 StimA|*__|*__
 StimB|_|*____
 StimC|_____|*
 
 
-e.g. Odd1[StimA, (StimC|>StimB)] nStims4 repDel1000
+e.g. StimA ^.5 (StimB|>StimC) nStims4 repDel1000
 StimA|*__|*__
 StimB|_____|*
 StimC|_|*____
 ```
+
+Oddball stimulus blocks accept the following additional arguments:
+
+|Command|Explanation|
+|-|-|
+|OddDistrX| distribution method (0=even, 1=random, 2=semirandom) |
+|OddMinDistX| (OddDistr3 only) minimum occurrences of baseline between oddball swaps. |
 
 
 ## Stimulus Info 
