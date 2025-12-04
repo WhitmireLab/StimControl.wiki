@@ -1,8 +1,7 @@
 # Getting Started
 * [Home](Home)
-* [StimControl Features](StimControl-Features)
 * [Config Files](Configuring-StimControl)
-* [Defining Experiment Protocols](Protocols)
+* [Defining Experiments](Protocols)
 
 # Hardware Components
 * [Data Acquisition Cards](DAQs)
