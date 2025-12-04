@@ -12,6 +12,9 @@ These files must also be manually edited whenever a new device is connected to t
 ## Writing Protocol Files
 Once you have StimControl set up, you can write stimulation protocols! Example protocols can be found in [the experiment_protocols folder](https://github.com/WhitmireLab/StimControl/tree/main/config/experiment_protocols), and in-depth explanations of the logic can be found on [the Protocols page of the wiki](Protocols).
 
+# Reporting Problems
+Bugs should be reported with a single top-level comment on the appropriate top-level issue on the [issues page](https://github.com/WhitmireLab/StimControl/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22top-level%20issue%22). 
+
 # Program Idiosyncracies & Known Issues
 This project is in active development. It works, but please use kid gloves when handling. Read the following before using the program, or you might run into unexpected behaviour and crashes:
 * if you want to do single runs of the same trial twice, you will need to click away from and then back to the trial using the arrows.
@@ -20,6 +23,3 @@ This project is in active development. It works, but please use kid gloves when 
 * to run StimControl alongside additional programs that communicate to various devices, launch StimControl first, then deactivate any detected devices you want to interface with elsewhere
 * Lots of session config happens in config files. You will need to restart StimControl to see these changes take place.
 * If you make changes to a protocol file while it's loaded, you will need to re-load it (unload by deleting the entry in the protocol field then reload) for StimControl to notice any changes.
-
-# Reporting Problems
-Bugs should be reported with a single top-level comment on the appropriate top-level issue on the [issues page](https://github.com/WhitmireLab/StimControl/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22top-level%20issue%22). 
