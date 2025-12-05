@@ -3,6 +3,11 @@
 ## Versioning
 StimControl was written and primarily tested on MATLAB R2023b. Although best efforts have been made to ensure cross-version functionality, some features may not work on other versions of MATLAB. In particular, SerialComponent may run into compatibility issues when MATLAB versions are newer, as in 2023 the new serial library was only partially implemented. 
 
+## Supported / Required Libraries
+    imaq toolbox (currently gentl and gige have been explicitly tested)
+    data acquisition toolbox
+    Serial library (or serialport for newer versions - see the serial documentation)
+
 ## Opening StimControl
 The first time you start StimControl, all supported & connected devices should be detected and initialised automatically. 
 
