@@ -1,10 +1,6 @@
 Example protocol files can be found in [config/experiment_protocols](https://github.com/WhitmireLab/StimControl/tree/main/config/experiment_protocols). 
 
 # Protocol Files
-```
-Dev notes: 
-NB default behaviour for tPre / tPost - Maybe by default throw an error if tPost is shorter than stim length and have some override behaviour?
-```
 
 A protocol file has 3 sections, separated by a ```~``` operator on a new line: 
 * [General protocol parameters](##General)
@@ -22,18 +18,25 @@ The general section takes up the first non-comment line. It accepts the followin
 |dPauseX| time (ms) between trials in the protocol |
 |nTrialRunsX| (optional) change the default number of times each stimulus line is run for each protocol |
 |tPreX| (optional) change the default time to record before starting stimuli for each protocol |
-|tPostX| (optional) change the default time to record after the first stimulus for each protocol|
+|tPostOnsetX| (optional) change the default time to record after the first stimulus for each protocol|
 |PrePauseX| (optional) whether to preload trials at the start of dPause, and to pause before the start of trial 1 (useful for, e.g. setting a baseline temperature for a serial device)|
 
 ## Trial Information
 
 | [Intro](#Trial_Information) | [Stimulus Blocks](#Stimulus_Blocks) | [Sequential Execution](#the--operator) | [Oddballs](#Oddballs) |
 
-Each line in this section is a trial, which comprises a series of stimulus blocks. These should be treated like function calls, where the functions are defined in the next section. 
+Each line in this section is a trial, which comprises a series of stimulus blocks. These should be treated like function calls, where the functions are defined in [Stimulus definitions](##Stimulus_Info). 
 
-By default, all stimuli happen simultaneously, with the same start time. You can change this behaviour using **stimulus blocks**, the syntax for which is outlined below.
+Stimulus blocks have relationships with one another defined by their connectors, and can be separated and nested using brackets. Stimulus blocks should only ever contain a single relationship (either ```&``` (simultaneous), ```>``` (sequential), or ```^.X``` (oddball), with additional relationships ```|``` and ```|>``` permitted for oddballs). Relationships within nested blocks, however, are permitted. For example, 
 
-Settings for recording devices are defined in the [protocol map](Hardware-Config#Protocol-Map), but can be redefined in this file if needed (e.g. you want a camera's acquisition to coincide with a flashing light). NB as far as I know DAQ cards can't be programmed to respond to inputs while generating buffered data. You can't write a light to respond to a camera's output line - you'll need a microcontroller or for both the camera and the light to be triggered by the DAQ
+```
+(StimA & (StimB > StimC))
+```
+is a valid paradigm, but 
+```
+(StimA & StimB > StimC)
+```
+is not.
 
 Once per trial, you can optionally define the following:
 |Command|Explanation|
@@ -42,7 +45,9 @@ Once per trial, you can optionally define the following:
 |tPreX| (optional) number of ms to record before stimulus onset |
 |tPostOnsetX| (optional) number of ms to record after stimulus onset |
 
-### Stimulus Blocks
+**Note**: if the value for tPostOnsetX is insufficient for the defined stimulus sequence in a trial, you will receive an error that will tell you the appropriate minimum tPostOnset. You will need to manually redefine this value.
+
+### Stimulus Blocks 
 A stimulus block is a group of stimuli, and can be used to construct more complex stimulation protocols. In each stimulus block, the following keywords can be defined exactly once:
 
 |Command|Explanation|
@@ -51,8 +56,11 @@ A stimulus block is a group of stimuli, and can be used to construct more comple
 |startDelXXXX| Start delay from stimulus t=0 |
 |nStimsX| Number of times the stimulus / stim block is run within a trial. Default 1. -1 will make the stimulus repeat until the end of tPost. |
 
+### The '&' Operator
+To construct a set of stimuli that occur simultaneously, use the **& operator**.
+
 ```
-e.g. StimA StimB nStims2 repDel1000 
+e.g. StimA & StimB nStims2 repDel1000 
 StimA |*__|*_
 StimB |**_|**
     (note that the repeat delay happens after the conclusion of the longest stim, 
@@ -62,7 +70,7 @@ StimB |**_|**
 To build more complex patterns of stimuli, use **bracket notation**. Functions in brackets are built independently from the middle out.  
 
 ```
-e.g. (StimA nStims3 repDel1000)(StimB StimC nStims2 repDel1000)
+e.g. (StimA nStims3 repDel1000)(StimB & StimC nStims2 repDel1000)
 StimA |*_|*_|*
 StimB |**_|**_
 StimC |*__|*__
@@ -116,126 +124,149 @@ Oddball stimulus blocks accept the following additional arguments:
 
 
 ## Stimulus Info 
+Stimuli are each defined on their own line, and are defined using the syntax:
 
-| [Overview](#Stimulus_Info) | [Inline Definitions](#Inline_Definitions) | [Serial](#serial-includes-thermodes) | [PWM](#PWM) |
-| [Digital Triggers](#Trigger) | [Sine Waves](#Sine) | [Pulses](#Pulse) | [Noise](#Noise) |
-| [Arbitrary I/O](#Arbitrary) | [Square Waves](#SquareWave) | [Connected Signals](#Connected) | [Buffer Signals](#Buffer) |
+```StimulusName(type)[TargetDevice1, TargetDevice2, ...]: param1 param2 param3 ```
 
+Where:
+* StimulusName maps to a StimBlock defined in section 2
+* TargetDevice(s) map to device [ProtocolIDs](Configuring-StimControl)
+* type is one of:
+    * [AnalogPulse](#AnalogPulse)
+    * [AnalogNoise](#AnalogNoise)
+    * [Arbitrary](#Arbitrary)
+    * [DigitalTrigger](#DigitalTrigger)
+    * [DigitalPulse](#DigitalPulse)
+    * [PWM](#PWM)
+    * [Piezo](#Piezo)
+    * [QST](#QST)
+    * [Serial](#Serial)
+    * [SineWave](#SineWave)
+    * [SquareWave](#SquareWave)
+    * [StimulusGroup](#StimulusGroup)
+* And params are defined per type as in the following sections.
 
-Specific stimuli are defined here. Depending on the stimulus type, as defined by the prefix of the stimulus, different parameters will be available for use. Definitions shown below. 
+Defining a function in this section and not using it is permitted, and will not change the way StimControl interacts with the file. Note however that the longer the file, the longer it will take to parse. 
 
-Define a stimulus function using the following syntax: 
-```StimulusName[TargetDevice1, TargetDevice2, ...](type): param1 param2 param3 ```
+**Please Note** ```StimulusName```s should be unique. If the protocol file uses any [StimulusGroup](#stimulusgroup) functionality, names should not contain other names (e.g. if one stimulus is called ```Light``` and another is ```BlueLight```, ```Light``` should be renamed to ```AllLight``` or similar). StimulusGroups work on a pure text replacement basis, and the logic for them is functional but not robust. Having BlueLight and Light defined may lead to unexpected behaviour - the program may try to parse Blue(LightStimGroup) and throw errors where syntax is otherwise valid.
 
-When defaults are given, defining the parameter is optional. By default, stimuli begin at the beginning of tPost. Any stimulus can also be given the parameter ```AcquisitionTrue```, which will make the stimulus start at the beginning of ```tPre```, rather than the beginning of ```tPost```.
-  
-### Inline Definitions
+### Reading Parameter Tables
+When defaults are given, defining the parameter is optional. By default, stimuli begin after tPre (i.e. at tOnset). Any stimulus can also be given the parameter ```AcquisitionTrigger```, which will make the stimulus start at the beginning of ```tPre```, rather than the beginning of ```tPostOnset```.
 
-Stimuli can also be defined inline using **the @ operator**, as below:
-```@[StimulusName(type):param1 param2 param3]```
+Note also that ```X``` and ```x``` represent digits. ```X``` (uppercase) represents an arbitrary number of digits, while ```x``` (lowercase) denotes a single digit, and indicates that a precise number of digits is required in the parameter. Decimals are not currently supported.
 
-or, using the & operator:
-```@[StimulusName1 & StimulusName2(type):param1 param2 param3]```
-
+Recall also that stimulus repeats, delays, and linking with other stimuli are done within [Stimulus Blocks](#stimulus-blocks). You may also use [StimulusGroups](#StimulusGroup) to accomplish this for better readability.
 
 ### Supported types and parameters: 
-#### Serial (includes thermodes)
-|Command|Explanation|
-|-|-|
-|Nxxx| 	set neutral temperature in 1/10 °C (xxx = 200-400) |
-|Sxxxxx|   	enable/disable area 1 to 5 (x=0: disable, x=1: enable |
-|Cxxx|    	set stimulation temperature in 1/10 °C (s=0: all areas or s=1-5, xxx=100-600) |
-|Vxxxx|   	set stimulation speed in 1/10 °C/s (s=0: all areas or s=1-5, xxxx=0001-9999) |
-|Dxxxx|   	set stimulation duration in ms (s=0: all areas or s=1-5, xxxx=0001-9999) |
-|Txxx|     	set trigger number (xxx = 001-255) |
-|Ix|       	enable/disable Integral term (x=0: disable, x=1: enable) |
-|Trigger:StimName| Connected trigger. Defaults to the DigitalTrigger in the stimulus block, if singular and defined, else a trigger at t=0|
-|XXX|          any other valid serial command for the target hardware|
+#### AnalogPulse
+|Parameter     |Meaning                                     |
+|-             |-                                           |
+|DurX          | Pulse duration (ms) -1 = until end of stim |
+|PulseAmpX     | Pulse amplitude (V)                        |
+|RampOnDurX    | Pulse onset ramping dur (ms). Default 0    |
+|RampOffDurX   | Pulse offset ramping dur (ms). Default 0   |
+|BaseAmpX      | Amplitude to pulse from (V). Default 0     |
 
-Commands are loaded prior to t=0 triggers.
+#### Arbitrary
+|Parameter     |Meaning|
+|-             |-      |
+|File:FileName | Name of the file to read. Files should comprise a comma-separated list of values. |
+|InterpX       | Whether to interpolate values (1=true 0=false). Default 0.|
+|DurX          | Duration (ms) -1 = until end of available duration.      |
+If InterpX is set to 0 and the number of values in the file is not equal to the number of ticks in the set duration, the stimulus will be cut off at the end of the set duration
 
-#### PWM
-|Command|Explanation|
-|-|-|
-|DCXXX| 	Duty cycle (%) |
-|FreqXXX| 	Pulse frequency (Hz) |
-|DurXXX| 	PWM duration (ms) |
-|upRampDurXXX| 	Duration of any up ramp (ms). Takes place within Dur. Default 0 |
-|downRampDurXXX| Duration of any down ramp (ms) Takes place within Dur. Default 0 |
-  
-#### Trigger
 
-A digital trigger with the following parameters:
+#### DigitalPulse
+|Parameter |Meaning|
+|-         |-      |
+|DurX      | duration (ms) -1=until end of stim|
+|FromEndX  | effectively whether to reverse this stimulus within its block. 0=false, 1=true. Default 0. |
+FromEndX is intended for use with 'acquisition end' triggers. 
 
-|Command|Explanation|
-|-|-|
-|PWXXX| 	Pulse width (ms) |
-|FreqXXX| 	Pulse frequency (Hz). 0 = single trigger |
-|DurXXX| 	Trigger duration (ms) (exclusive with n - do not define both!) |
-|nXXX| 	        Number of triggers (exclusive with Dur - do not define both!). If n=2 and freq=0, sends a trigger at the start and end of tPost|
+#### DigitalTrigger
+|Parameter |Meaning|
+|-         |-      |
+|PWX       | Pulse width (ms). Default 50% of period. |
+|FreqX     | Frequency (Hz)                           |
+|DurX      | Signal duration (ms) -1 = until end of available duration.|
 
-#### Sine
+#### AnalogNoise
+|Parameter  |Meaning                                              |
+|-          |-                                                    |
+| DurX      | duration (ms) -1 = until end of available duration. |
+| DistrX    | distribution type (1=uniform, 2=normal)             |
+| MinAmpX   | minimum amplitude (V)                               |
+| MaxAmpX   | maximum amplitude (V)                               |
 
-An analog sine wave with the following parameters:
- 
-|Command|Explanation|
-|-|-|
-|AmpXXX| 	Peak amplitude (V) |
-|FreqXXX| 	Sinewave frequency (Hz) |
-|DurXXX| 	Duration (ms) |
-|upRampDurXXX| 	Duration of any up ramping for amplitude (ms). Takes place within Dur. Default 0 |
-|downRampDurXXX|Duration of any down ramping for amplitude (ms). Takes place within Dur. Default 0 |
-  
-#### Pulse
+#### Piezo
+|Parameter |Meaning                 |
+|-         |-                       |
+|DurX      | pulse duration (ms)    |
+|FreqX     | pulse frequency (ms)   |
+|StimNumX  | stimulation number     |
+|AmpX      | Max amplitude.         |
+|RampX     | Signal ramp. Default 20|
+|nStimsX   | number of stims        |
+Note that piezo is a legacy implementation of analog pulse with sensible 
+defaults. In general, [AnalogPulse](#analogpulse) should be used instead.
 
-A digital or analog pulse
+### PWM
+|Parameter     |Meaning                                                          |
+|-             |-                                                                |
+|DCX           | Duty cycle (%)                                                  |
+|FreqX         | Pulse frequency (Hz)                                            |
+|DurX          | Signal duration (ms) -1 = until end of available duration.      |
+|upRampDurX    | Duration of any up ramp (ms). Takes place within Dur. Default 0 |
+|downRampDurX  | Duration of any down ramp (ms) Takes place within Dur. Default 0|
 
-|Command|Explanation|
-|-|-|
-|DurXXX| 	Pulse duration (ms) |
-|AmpXXX| 	(analog only) Amplitude (V) |
-|upRampDurXXX| 	(analog only) Duration of any up ramping for amplitude (ms). Takes place within Dur. Default 0 |
-|downRampDurXXX|(analog only) Duration of any down ramping for amplitude (ms). Takes place within Dur. Default 0 |
+#### QST
+|Parameter |Meaning|
+|-         |-|
+|Nxxx      |Set neutral temperature in 1/10 °C (xxx = 200-400)|
+|Sxxxxx    |Enable/disable area 1 to 5 (x=0: disable, x=1: enable)|
+|Cxxx      |Set stimulation temperature in 1/10 °C (s=0: all areas or s=1-5, xxx=100-600)|
+|Vxxxx     |Set stimulation speed in 1/10 °C/s (s=0: all areas or s=1-5, xxxx=0001-9999)|
+|Dxxxx     |Set stimulation duration in ms (s=0: all areas or s=1-5, xxxx=0001-9999)|
+|Txxx      |Set trigger number (xxx = 001-255)|
+|Ix        |Enable/disable Integral term (x=0: disable, x=1: enable)|
+|DurX      |Stimulation duration, if different from Dxxxx (for buffering)|
 
-#### Noise
+NB. GPIO-based digital triggers are generated automatically if the connected data acquistion card has an output channel defined for the target device(s)
 
-Analog noise
+#### Serial
+|Parameter |Meaning                                                 |
+|-         |-                                                       |
+|DurX      |stimulation duration -1=until end of available duration.|
+|xxx       |Any valid serial command for the device                 |
+NB. GPIO-based digital triggers are generated automatically if the connected data acquistion card has an output channel defined for the target device(s).
 
-|Command|Explanation|
-|-|-|
-|MaxXXX| 	Maximum noise amplitude (V) |
-|MinXXX| 	Minimum noise amplitude (V) |
-|DurXXX| 	Pulse duration (ms) |
-|Dist:XXX|      Distribution of amplitudes. Default Norm. Supported: Norm, Uniform|
-|Base:StimName| Base analog signal. Defaults to a constant signal of 0v. When defined, the signal output is the base signal plus the defined noise|
-
-#### Arbitrary 
-
-An arbitrary digital or analog signal. File contents should match the signal type - digital signals should contain only 1 or 0, and analog signals should be in V.
-
-|Command|Explanation|
-|-|-|
-|full_path_to_txt_file_1000Hz.csv |File should contain a comma-separated sequence of desired values, and the end of the filename should be '_XHz' where X is the sample rate of the values.|
+#### SineWave
+|Parameter      |Meaning                                    |
+|-              |-                                          |
+|AmpX           |Peak-peak amplitude (V)                    |
+|FreqX          |Frequency (Hz)                             |
+|DurX           |Signal duration (ms) -1 = until end of available duration.  |
+|PhaseX         |Phase shift (deg). Default 0.              |
+|VerticalShiftX |Amplitude constant. Default 0.             |
 
 #### SquareWave
+|Parameter |Meaning                                    |
+|-         |-                                          |
+|DurX      |Signal duration (ms) -1=until end of stim  |
+|FreqX     |Signal frequency (Hz)                      |
+|MaxAmpX   |Max amplitude (V)                          |
+|MinAmpX   |Min amplitude (V)                          |
+|DCX       |Signal duty cycle (percent)                |
 
-An analog square wave
+#### StimulusGroup
+A special case used for grouping other stimuli into a single function for readability. 
 
-|Command|Explanation|
-|-|-|
-|FreqXXX| 	Signal frequency (Hz) |
-|MaxXXX| 	Maximum amplitude (V). Default 10|
-|MinXXX| 	Minimum amplitude (V). Default 0|
-|StartValX| Start value. 1=max amplitude, 0=minimum amplitude. Default 1|
+Targets should be set to 'none', and parameters should follow [Stimulus Block syntax](#stimulus-blocks). 
 
-#### Constant
-
-A constant digital or analog signal.
-
-|Command|Explanation|
-|-|-|
-|LenX| time (ms) to output val on the desired channel(s)|
-|ValX| (optional) value to hold on the desired channel(s) (default 0. ValPrev will hold whatever the previous output was)|
+**PLEASE NOTE**
+* All StimulusGroups must be defined *after* all comprising stimuli
+have been defined. Failing to do this will throw an error.
+* If the protocol file uses any StimulusGroup functionality, names should not contain other names (e.g. if one stimulus is called ```Light``` and another is ```BlueLight```, ```Light``` should be renamed to ```AllLight``` or similar). StimulusGroups work on a pure text replacement basis, and the logic for them is functional but not robust. Having BlueLight and Light defined may lead to unexpected behaviour. 
 
 # Legacy Protocol Files
 ## A Note On Continued Compatibility
