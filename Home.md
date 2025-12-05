@@ -1,6 +1,4 @@
 # Welcome to the StimControl wiki!
-This project was developed under a fairly tight deadline, and no project is ever truly finished. Best efforts have been made to ensure users are as unlikely as possible to organically come across program-breaking bugs, but I'm only human. Please read the wiki if you encounter any problems.
-
 # Getting Started
 ## Opening StimControl
 The first time you start StimControl, all supported & connected devices should be detected and initialised automatically. 
