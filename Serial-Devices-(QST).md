@@ -1,5 +1,4 @@
 # On This Page
-* [Known Issues](#Known-Issues)
 * [On Versioning](#On-Versioning)
 * [Communication Protocol](#Communication-Protocol)
 * [Troubleshooting & FAQs](#Troubleshooting)
