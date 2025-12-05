@@ -18,7 +18,7 @@ The general section takes up the first non-comment line. It accepts the followin
 |dPauseX| time (ms) between trials in the protocol |
 |nTrialRunsX| (optional) change the default number of times each stimulus line is run for each protocol |
 |tPreX| (optional) change the default time to record before starting stimuli for each protocol |
-|tPostOnsetX| (optional) change the default time to record after the first stimulus for each protocol|
+|tPostX| (optional) change the default time to record after the stimulus onset for each protocol|
 |PrePauseX| (optional) whether to preload trials at the start of dPause, and to pause before the start of trial 1 (useful for, e.g. setting a baseline temperature for a serial device)|
 
 ## Trial Information
@@ -43,7 +43,7 @@ Once per trial, you can optionally define the following:
 |-|-|
 |nTrialRunsX| (optional) number of times this trial is run for each protocol |
 |tPreX| (optional) number of ms to record before stimulus onset |
-|tPostOnsetX| (optional) number of ms to record after stimulus onset |
+|tPostX| (optional) number of ms to record after stimulus onset |
 
 **Note**: if the value for tPostOnsetX is insufficient for the defined stimulus sequence in a trial, you will receive an error that will tell you the appropriate minimum tPostOnset. You will need to manually redefine this value.
 
