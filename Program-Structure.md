@@ -3,6 +3,7 @@
 
 * [Structure Overview](#Structure-Overview)
 * [Execution Logic](#The-Execution-State-Machine)
+* [Protocol Construction](#Protocol-Construction)
 
 
 # Structure Overview
@@ -42,4 +43,18 @@ In the ```Session``` tab, state logic is handled jointly by a timer, ```t```, th
 |Stopping|Stopping a trial and flushing data|red|n|n|n|n|n|n|
 |Awaiting Trigger|in passive mode, will enter 'running' when external trigger is received|teal|n|y|n|n|n|n|
 |Error|Something has gone wrong|red|-|-|-|-|-|-|
+
+# Protocol Construction
+To allow nesting, protocols are constructed using a tree structure, similar to an abstract syntax tree. TrialData holds all the tree logic, and nodes are individual StimulusBlock objects (both found in StimControl/common). Leaf nodes contain the parsed parameters for [stimulus definitions](Protocols#Stimulus-Info), and parent nodes contain execution information for the [stimulus blocks](Protocols#Trial-Information) (child relationship, start delay, repeat delay, etc.).
+
+Once the tree has been constructed, nodes are traversed to form the actual parameter structure passed to StimControl, which is sorted per target device, where each target device has the following fields:
+* params (an ordered 1xN array of parameters, the structure for which is defined at the top of readProtocol)
+* sequence (an ordered 1xM list of integers 1<i<N, where each entry in the list is the index of the param to execute)
+* delay (an ordered 1xM list of doubles, where each double is the ms time to wait from the end of the previous stim to the onset of the current stim)
+
+**In the interests of saving memory, parsing the tree into stimulus parameters overwrites the tree data. Be aware of this when debugging and choose breakpoints appropriately.**
+
+## Debugging functions
+* TrialData tree can be queried using obj.PrintTree
+
 
