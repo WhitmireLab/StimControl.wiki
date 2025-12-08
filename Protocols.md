@@ -137,6 +137,7 @@ Where:
     * [Arbitrary](#Arbitrary)
     * [DigitalTrigger](#DigitalTrigger)
     * [DigitalPulse](#DigitalPulse)
+    * [Omission](#Omission)
     * [PWM](#PWM)
     * [Piezo](#Piezo)
     * [QST](#QST)
@@ -189,6 +190,12 @@ FromEndX is intended for use with 'acquisition end' triggers.
 |PWX       | Pulse width (ms). Default 50% of period. |
 |FreqX     | Frequency (Hz)                           |
 |DurX      | Signal duration (ms) -1 = until end of available duration.|
+
+#### Omission
+|Parameter |Meaning|
+|-         |-      |
+|DurX      | duration (ms) -1=until end of stim|
+Outputs 0 for the duration.
 
 #### AnalogNoise
 |Parameter  |Meaning                                              |
