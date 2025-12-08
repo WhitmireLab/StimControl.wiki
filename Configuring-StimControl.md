@@ -13,10 +13,8 @@ StimControl supports three kinds of config files:
 * experiment protocols (see [Protocols](Protocols))
 They are connected using device ```ProtocolID```s as follows:
 
-![](https://github.com/WhitmireLab/StimControl/blob/main/.wiki_resources/diagrams/config_struct_nolines.png)
-
-Or, to make the connections more explicit: 
-
 ![](https://github.com/WhitmireLab/StimControl/blob/main/.wiki_resources/diagrams/config_struct.png)
 
-In essence, the component-protocol map allows for stimuli that require cooperation between multiple devices (most commonly, a device will be configured and sent commands via a PC connection, then GPIO-triggered via a DAQ device). 
+IDs highlighted in purple are configurable through the StimControl GUI, while yellow will need to be configured through the files themselves. ActiveDevices only needs to be set if you don't want to use all connected devices (e.g. if you don't want to record a DAQ channel). Otherwise, you can leave it blank and all devices in other config files will be used.
+
+In essence, these config files allow for stimuli that require cooperation between multiple devices (most commonly, a device will be configured and sent commands via a PC connection, then GPIO-triggered via a DAQ device). 
