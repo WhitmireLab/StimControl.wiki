@@ -221,8 +221,8 @@ defaults. In general, [AnalogPulse](#analogpulse) should be used instead.
 |DCX           | Duty cycle (%)                                                  |
 |FreqX         | Pulse frequency (Hz)                                            |
 |DurX          | Signal duration (ms) -1 = until end of available duration.      |
-|upRampDurX    | Duration of any up ramp (ms). Takes place within Dur. Default 0 |
-|downRampDurX  | Duration of any down ramp (ms) Takes place within Dur. Default 0|
+|RampOnDurX    | Duration of any up ramp (ms). Takes place within Dur. Default 0 |
+|RampOffDurX   | Duration of any down ramp (ms) Takes place within Dur. Default 0|
 
 #### QST
 |Parameter |Meaning|
