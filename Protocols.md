@@ -1,4 +1,5 @@
 Example protocol files can be found in [config/experiment_protocols](https://github.com/WhitmireLab/StimControl/tree/main/config/experiment_protocols). 
+If you want to check the output of your file 
 
 # Protocol Files
 
@@ -244,6 +245,7 @@ NB. GPIO-based digital triggers are generated automatically if the connected dat
 |DurX      |stimulation duration -1=until end of available duration.|
 |xxx       |Any valid serial command for the device                 |
 NB. GPIO-based digital triggers are generated automatically if the connected data acquistion card has an output channel defined for the target device(s).
+Currently, generic serial devices are not implemented.
 
 #### SineWave
 |Parameter      |Meaning                                    |
