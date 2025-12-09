@@ -1,5 +1,7 @@
 Example protocol files can be found in [config/experiment_protocols](https://github.com/WhitmireLab/StimControl/tree/main/config/experiment_protocols). 
-If you want to check the output of your file, you can do so through StimControl through the top bar menu. Tools -> Check Stimulus will load a file and go through trial by trial showing all outputs and their target devices. Close the plot of a trial to move onto the next trial. **Be aware that with this functionality, the only way to exit is by either force-stopping or clicking through all the trials. If you only want to see a specific trial, I recommend putting it into a separate file.**
+If you want to check the output of your .stim file, you can do so through StimControl through the top bar menu. Tools -> Check Stimulus will load a file and go through trial by trial, showing all outputs and their target devices. Close the plot of a trial to move onto the next trial. **Be aware that with this functionality, the only way to exit is by either force-stopping or clicking through all the trials. If you only want to see a specific trial, I recommend putting it into a separate file.**
+
+The preview will appear as shown below. The top graph shows the structure of the parsed tree, and can be largely ignored unless something has gone seriously wrong. The bottom graph shows the estimated outputs as they should appear on the DAQ.
 
 # Protocol Files
 
