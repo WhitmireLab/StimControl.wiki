@@ -52,9 +52,15 @@ Once the tree has been constructed, nodes are traversed to form the actual param
 * sequence (an ordered 1xM list of integers 1<i<N, where each entry in the list is the index of the param to execute)
 * delay (an ordered 1xM list of doubles, where each double is the ms time to wait from the end of the previous stim to the onset of the current stim)
 
-**In the interests of saving memory, parsing the tree into stimulus parameters overwrites the tree data. Be aware of this when debugging and choose breakpoints appropriately.**
+**In the interests of saving memory, after the tree is parsed to stimulus parameters, its node data is deleted. Be aware of this when debugging and choose breakpoints appropriately.**
+
+## Complexities
+Although the tree is analogous to an abstract syntax tree, it's made more complicated by a few things:
+* additional modes of execution to parse (simultaneous or oddball, not just sequential)
+* the ability to target multiple devices in both dependent and independent ways
+I've done my best to document within the buildParams function (the main tree traversal function) but can only apologise if some bug forces you to dive back in there. 
 
 ## Debugging functions
-* TrialData tree can be queried using obj.PrintTree
+* TrialData tree can be queried using obj.Plot
 
 
