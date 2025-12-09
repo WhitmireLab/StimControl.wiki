@@ -1,5 +1,5 @@
 Example protocol files can be found in [config/experiment_protocols](https://github.com/WhitmireLab/StimControl/tree/main/config/experiment_protocols). 
-If you want to check the output of your file 
+If you want to check the output of your file, you can do so through StimControl through the top bar menu. Tools -> Check Stimulus will load a file and go through trial by trial showing all outputs and their target devices. Close the plot of a trial to move onto the next trial. **Be aware that with this functionality, the only way to exit is by either force-stopping or clicking through all the trials. If you only want to see a specific trial, I recommend putting it into a separate file.**
 
 # Protocol Files
 
