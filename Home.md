@@ -20,6 +20,9 @@ These files must also be manually edited whenever a new device is connected to t
 ## Writing Protocol Files
 Once you have StimControl set up, you can write stimulation protocols! Example protocols can be found in [the experiment_protocols folder](https://github.com/WhitmireLab/StimControl/tree/main/config/experiment_protocols), and in-depth explanations of the logic can be found on [the Protocols page of the wiki](Protocols).
 
+# File Location
+Files are saved in ```users/[username]/Desktop/logs/[mouseID]/[yymmdd]/[experimentID]```.
+
 # Reporting Problems
 Bugs should be reported with a single top-level comment on the appropriate top-level issue on the [issues page](https://github.com/WhitmireLab/StimControl/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22top-level%20issue%22). 
 
