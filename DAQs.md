@@ -29,7 +29,10 @@ info = daqs(strcmpi(daqs.DeviceID, deviceID),:).DeviceInfo;
 Note that the port names on the device's documentation do not always exactly line up with the names listed on the physical hardware. You can go to the card's datasheet (e.g. [NI PCIe-6323](https://www.ni.com/docs/en-US/bundle/pcie-6323-specs/page/specs.html)) to see the mapping. Note that the card will be mapped to a physical device
 
 ## Special Channel Names
-The Whitmire lab scales the data output from their QST and Aurora devices, so channels with ```Aurora``` or ```QST``` as the associated device will have their data scaled. This can be changed in code by editing the ```DAQComponent.PlotData``` function, or can be circumvented by choosing different names for these devices.
+The Whitmire lab scales the data output from their QST devices, so channels with ```QST``` as the associated device will have their data scaled. This can be changed in code by editing the ```DAQComponent.PlotData``` function, or can be circumvented by choosing different names for these devices.
+
+## DataSheets and Special Considerations
+Some NI DAQs don't support pre-loading digital data. The [USB-6001](https://docs-be.ni.com/bundle/usb-6000-6001-6002-6003-features/raw/resource/enus/374259a.pdf), for example, does not. When this feature is unavailable, StimControl will run all I/O through a software timer. It's possible to set up an external clock for analog outputs, but that's not a focus for the current use case at the lab, so has not been considered (yet).
 
 # For Developers
 
