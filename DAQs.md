@@ -32,7 +32,11 @@ Note that the port names on the device's documentation do not always exactly lin
 The Whitmire lab scales the data output from their QST devices, so channels with ```QST``` as the associated device will have their data scaled. This can be changed in code by editing the ```DAQComponent.PlotData``` function, or can be circumvented by choosing different names for these devices.
 
 ## DataSheets and Special Considerations
-Some NI DAQs don't support pre-loading digital data. The [USB-6001](https://docs-be.ni.com/bundle/usb-6000-6001-6002-6003-features/raw/resource/enus/374259a.pdf), for example, does not. When this feature is unavailable, StimControl will run all I/O through a software timer. It's possible to set up an external clock for analog outputs, but that's not a focus for the current use case at the lab, so has not been considered (yet).
+Some NI DAQs don't support pre-loading digital data. The [USB-6001](https://docs-be.ni.com/bundle/usb-6000-6001-6002-6003-features/raw/resource/enus/374259a.pdf), for example, does not. When this feature is unavailable, StimControl will run all I/O through a software timer. It's possible to set up an external clock for analog outputs, but that's not a focus for the current use case at the lab, so has not been implemented.
+
+Note that software-triggering is astronomically slower and less precise than hardware-triggering. If your DAQ sessions are ending early, it's likely the DAQ rate is too high for MATLAB's timers to keep up, and the timeout is being hit. The rate should be set to as low as possible to still output the data you would like to acquire. 
+
+Queued DAQ outputs are saved with a time axis related to the DAQ's internal clock. Software-triggered DAQ outputs are timed using tic and toc within MATLAB, so timestamps will be less precise and, due to latency considerations, will not match up exactly with the theoretical time axis.
 
 # For Developers
 
