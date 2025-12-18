@@ -2,7 +2,7 @@ Example protocol files can be found in [config/experiment_protocols](https://git
 If you want to check the output of your .stim file, you can do so through StimControl through the top bar menu. Tools -> Check Stimulus will load a file and check the validity of each trial within the file. You can click through each trial to see a summary, which will include an error description if the trial is invalid, and plot it using the "Plot" button, or deselect the trials and click "Plot All" to see plots of every trial in the file.
 
 The preview will appear as shown below. The top graph shows the structure of the parsed tree, and can be largely ignored unless something has gone seriously wrong. The bottom graph shows the estimated outputs as they should appear on the DAQ.
-[](https://github.com/WhitmireLab/StimControl/blob/main/.wiki_resources/screenshots/protocol_preview.png)
+![](https://github.com/WhitmireLab/StimControl/blob/main/.wiki_resources/screenshots/protocol_preview.png)
 
 # Protocol Files
 
