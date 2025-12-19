@@ -1,3 +1,6 @@
+# Supported Drivers
+StimControl currently has support for generic functionality of any IMAQ-supported device, and some specific functionality for gentl & gigE cameras. You will need to go into `InitialiseSession` and `SetParams` within `CameraComponent` to add different cameras with specialised functionality.
+
 # Common Issues
 If your camera is not saving the number of frames you expected based on the triggers being output, check the following:
 * The correct number of triggers are being generated
