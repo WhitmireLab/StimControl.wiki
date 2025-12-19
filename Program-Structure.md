@@ -50,7 +50,7 @@ To allow nesting, protocols are constructed using a tree structure, similar to a
 Once the tree has been constructed, nodes are traversed to form the actual parameter structure passed to StimControl, which is sorted per target device, where each target device has the following fields:
 * params (an ordered 1xN array of parameters, the structure for which is defined at the top of readProtocol)
 * sequence (an ordered 1xM list of integers 1<i<N, where each entry in the list is the index of the param to execute)
-* delay (an ordered 1xM list of doubles, where each double is the ms time to wait from the end of the previous stim to the onset of the current stim)
+* delay (an ordered 1xM list of doubles, where each double is the ms time to wait from the end of the previous stim in that device/channel's stimulus train to the onset of the current stim)
 
 **In the interests of saving memory, after the tree is parsed to stimulus parameters, its node data is deleted. Be aware of this when debugging and choose breakpoints appropriately.**
 
