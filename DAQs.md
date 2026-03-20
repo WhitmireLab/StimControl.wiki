@@ -26,15 +26,15 @@ daqs = daqlist;
 info = daqs(strcmpi(daqs.DeviceID, deviceID),:).DeviceInfo;
 ```
 
-Note that the port names on the device's documentation do not always exactly line up with the names listed on the physical hardware. You can go to the card's datasheet (e.g. [NI PCIe-6323](https://www.ni.com/docs/en-US/bundle/pcie-6323-specs/page/specs.html)) to see the mapping. Note that the card will be mapped to a physical device
+Note that the port names on the device's documentation do not always exactly line up with the names listed on the physical hardware. You can go to the card's datasheet (e.g. [NI PCIe-6323](https://www.ni.com/docs/en-US/bundle/pcie-6323-specs/page/specs.html)) to see the mapping. Note that the card will be mapped to a physical device. You can also use the NI MAX program to query more precise information about your DAQ. 
 
 ## Special Channel Names
 The Whitmire lab scales the data output from their QST devices, so channels with ```QST``` as the associated device will have their data scaled. This can be changed in code by editing the ```DAQComponent.PlotData``` function, or can be circumvented by choosing different names for these devices.
 
 ## DataSheets and Special Considerations
-Some NI DAQs don't support pre-loading digital data. The [USB-6001](https://docs-be.ni.com/bundle/usb-6000-6001-6002-6003-features/raw/resource/enus/374259a.pdf), for example, does not. When this feature is unavailable, StimControl will run all I/O through a software timer. It's possible to set up an external clock for analog outputs, but that's not a focus for the current use case at the lab, so has not been implemented.
+Some NI DAQs don't support pre-loading digital data. The [USB-6001](https://docs-be.ni.com/bundle/usb-6000-6001-6002-6003-features/raw/resource/enus/374259a.pdf), for example, does not. Some DAQs also only support pre-loading and clocked sampling on specific ports (e.g. the PCIe-6323 only supports clocked sampling on port0). When clocked sampling is unavailable, StimControl will attempt to run all I/O through a software timer. It's allegedly possible to set up an external clock for analog outputs, but that's not a focus for the current use case at the lab, so has not been implemented.
 
-Note that software-triggering is astronomically slower and less precise than hardware-triggering. If your DAQ sessions are ending early, it's likely the DAQ rate is too high for MATLAB's timers to keep up, and the timeout is being hit. The rate should be set to as low as possible to still output the data you would like to acquire. 
+Note that software-triggering is astronomically slower and less precise than hardware-triggering. If your DAQ sessions are ending early, it's likely the DAQ's target rate is too high for MATLAB's timers to keep up, and the timeout is being hit. The rate should be set to as low as possible to still output the data you would like to acquire. 
 
 Queued DAQ outputs are saved with a time axis related to the DAQ's internal clock. Software-triggered DAQ outputs are timed using tic and toc within MATLAB, so timestamps will be less precise and, due to latency considerations, will not match up exactly with the theoretical time axis.
 
