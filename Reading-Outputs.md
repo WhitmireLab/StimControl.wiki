@@ -88,6 +88,8 @@ All nodes that represent either a named ```Stimulus``` or a ```StimulusGroup``` 
 
 Each node has an "idx" attribute, which acts as its key within the tree. Branch nodes will have ```childIdxes``` set, and all non-root nodes have ```parentIdx``` set.
 
+Some additional information on the tree structure is available in the [For Developers Section](Program-Structure#Protocol-Construction) of this wiki. 
+
 ##### A Node
 ```
 {
