@@ -2,6 +2,7 @@
 * [Home](Home)
 * [Config Files](Configuring-StimControl)
 * [Defining Experiments](Protocols)
+* [Reading Outputs](Reading-Outputs)
 
 # Hardware Components
 * [Data Acquisition Cards](DAQs)
