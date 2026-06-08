@@ -5,6 +5,7 @@
 * [Reading Outputs](Reading-Outputs)
 
 # Hardware Components
+* [Synchronising with External Devices](Synchronising-with-External-Programs)
 * [Data Acquisition Cards](DAQs)
 * [Cameras](Cameras)
 * [Serial Devices (QST)](Serial-Devices-(QST))
