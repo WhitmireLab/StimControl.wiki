@@ -9,6 +9,7 @@
 * [Data Acquisition Cards](DAQs)
 * [Cameras](Cameras)
 * [Serial Devices (QST)](Serial-Devices-(QST))
+* [Adding Components](Implementing-a-new-Hardware-Component)
 
 # Developer Resources
 * [MATLAB Idiosyncracies](MATLAB-Idiosyncracies)
