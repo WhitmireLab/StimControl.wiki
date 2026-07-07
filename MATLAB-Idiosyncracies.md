@@ -6,6 +6,11 @@ Lots of documentation lives in MATLAB itself. It's good to know about the:
 * ```help``` command
 * ```inspect()``` function
 
+## Helpful Links For StimControl
+* [App components](https://au.mathworks.com/help/matlab/creating_guis/choose-components-for-your-app-designer-app.html)
+* [Creating and running a simple programmatic app](https://au.mathworks.com/help/matlab/creating_guis/create-and-run-a-simple-programmatic-app.html)
+* [Developing apps programmatically] (https://au.mathworks.com/help/matlab/develop-apps-programmatically.html?s_tid=CRUX_lftnav)
+
 ## Handles (Pointers)
 in MATLAB, the only way to make pointers is to make a class that inherits from ```Handle```. But be warned! If you put a handle subclass into another data structure (e.g. a cell), then whenever you access that handle and change its properties, you will need to re-assign the cell contents to the new handle. For example:
 
