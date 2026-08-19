@@ -28,6 +28,14 @@ info = daqs(strcmpi(daqs.DeviceID, deviceID),:).DeviceInfo;
 
 Note that the port names on the device's documentation do not always exactly line up with the names listed on the physical hardware. You can go to the card's datasheet (e.g. [NI PCIe-6323](https://www.ni.com/docs/en-US/bundle/pcie-6323-specs/page/specs.html)) to see the mapping. Note that the card will be mapped to a physical device. You can also use the NI MAX program to query more precise information about your DAQ. 
 
+Also note that depending on your device, only some ports are capable of pre-loaded signal generation. For the PCIe-6323, digital signals can only be pre-loaded for lines on port 0. PFI ports can be configured for pulse generation (TODO FACT-CHECK THIS) using clocks. Clock pinout shown below.
+<img width="800" height="1131" alt="image" src="https://github.com/user-attachments/assets/5752846f-cc8e-4a52-9d92-ab3f9bf8dbeb" />
+Relevant documentation: 
+* [6323 Manual](https://www.artisantg.com/info/NI_PCIe_6361_Manual.pdf) (has clock/PFI pinouts on page 7-48 / 200)
+* [6323 Specifications](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/838/PCIe-6323_Spec.pdf)
+* [6323 Full Specs (not a PDF)](https://www.ni.com/docs/en-US/bundle/pcie-6323-specs/page/specs.html#GUID-CC047AEA-1EB3-49BF-B49A-8AB675CD8CB6__GUID-90709B9D-66EC-41CD-B678-4B97B17033A9)
+
+
 ## Special Channel Names
 The Whitmire lab scales the data output from their QST devices, so channels with ```QST``` as the associated device will have their data scaled. This can be changed in code by editing the ```DAQComponent.PlotData``` function, or can be circumvented by choosing different names for these devices.
 
