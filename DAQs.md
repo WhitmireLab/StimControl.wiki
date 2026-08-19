@@ -59,7 +59,17 @@ Information about DAQ channel configuration can be found [here](https://au.mathw
 Calling ```DAQComponent.deviceInfo``` will give you access to additional information about the device, including valid channel parameters, which as far as I can tell aren't available directly through the session handle.
 
 ## Suggested Improvements
-- Currently, DAQ-enforced PWM is not supported. I know it's possible using counter channels, but it's a lower priority than getting this thing working
+- Currently, DAQ-enforced PWM is not supported. I know it's possible using counter channels, but it's a lower priority than getting this thing working. How to: 
+```
+d = daq(name); 
+addoutput(d, 'Dev1', 'ctr0', 'PulseGeneration'); 
+d.Channels(1).Frequency = 50; 
+d.Channels(1).DutyCycle = 0.04; 
+start(d, 'continuous'); 
+wait(10);
+stop(d);
+```
+you can change the DC while the DAQ is running. No support for automatic changing at set times yet. 
 
 # Troubleshooting
 ## Matlab is throwing an error that a command isn't valid
