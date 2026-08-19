@@ -62,7 +62,7 @@ Calling ```DAQComponent.deviceInfo``` will give you access to additional informa
 - Currently, DAQ-enforced PWM is not supported. I know it's possible using counter channels, but it's a lower priority than getting this thing working. How to: 
 ```
 d = daq(name); 
-addoutput(d, 'Dev1', 'ctr0', 'PulseGeneration'); 
+addoutput(d, 'Dev1', 'ctr0', 'PulseGeneration'); % wire signal up to 'out' for this counter
 d.Channels(1).Frequency = 50; 
 d.Channels(1).DutyCycle = 0.04; 
 start(d, 'continuous'); 
