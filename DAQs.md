@@ -34,7 +34,7 @@ Relevant documentation:
 * [6323 Manual](https://www.artisantg.com/info/NI_PCIe_6361_Manual.pdf) (has clock/PFI pinouts on page 7-48 / 200)
 * [6323 Specifications](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/838/PCIe-6323_Spec.pdf)
 * [6323 Full Specs (not a PDF)](https://www.ni.com/docs/en-US/bundle/pcie-6323-specs/page/specs.html#GUID-CC047AEA-1EB3-49BF-B49A-8AB675CD8CB6__GUID-90709B9D-66EC-41CD-B678-4B97B17033A9)
-
+For Lab members, these are also available as PDFs on the RDM / Q6080 / LabTracking ...
 
 ## Special Channel Names
 The Whitmire lab scales the data output from their QST devices, so channels with ```QST``` as the associated device will have their data scaled. This can be changed in code by editing the ```DAQComponent.PlotData``` function, or can be circumvented by choosing different names for these devices.
